@@ -34,7 +34,22 @@ export const githubRepo = tool({
         signal,
       })
       if (!res.ok) {
-        return { error: `Could not find repository ${repo}.` }
+        if (res.status === 404) {
+          return { error: `Could not find repository ${repo}.` }
+        }
+        if (
+          res.status === 429 ||
+          (res.status === 403 &&
+            res.headers.get("x-ratelimit-remaining") === "0")
+        ) {
+          return { error: `GitHub API rate limit exceeded for ${repo}.` }
+        }
+        const status = res.statusText
+          ? `${res.status} ${res.statusText}`
+          : String(res.status)
+        return {
+          error: `GitHub API request failed for ${repo} (${status}).`,
+        }
       }
       const data = await res.json()
       return {
