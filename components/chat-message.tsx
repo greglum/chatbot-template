@@ -1,5 +1,7 @@
 "use client"
 
+import * as React from "react"
+
 import {
   type ChatMessagePart,
   type ChatUIMessage,
@@ -23,7 +25,7 @@ type StepPart = Extract<
   }
 >
 
-export function ChatMessage({
+export const ChatMessage = React.memo(function ChatMessage({
   message,
   isStreaming = false,
   onRetry,
@@ -110,7 +112,7 @@ export function ChatMessage({
       </MessageContent>
     </Message>
   )
-}
+})
 
 // Text splits the steps into runs, and each run of steps gets its own Trace.
 function groupParts(parts: ChatMessagePart[]) {
