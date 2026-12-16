@@ -52,7 +52,9 @@ export async function POST(req: Request) {
 
   const result = streamText({
     model: modelId,
-    messages: await convertToModelMessages(messages),
+    messages: await convertToModelMessages(messages, {
+      ignoreIncompleteToolCalls: true,
+    }),
     tools,
     stopWhen: isStepCount(5),
     maxOutputTokens: MAX_OUTPUT_TOKENS,
